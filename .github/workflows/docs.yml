@@ -1,0 +1,21 @@
+name: Documentation
+on:
+  push:
+    paths: ['docs/**', 'lib-cli/**', '.github/workflows/docs.yml', 'vercel.json']
+  pull_request:
+    paths: ['docs/**', 'lib-cli/**', '.github/workflows/docs.yml', 'vercel.json']
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node docs/seo-test.mjs
+      - run: node docs/build.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node docs/smoke.mjs
