@@ -19,8 +19,14 @@ if (!site.IsVerified) {
   const token = site.AuthenticationCode;
   if (!/^[a-f0-9]{32}$/i.test(token)) throw new Error('Unexpected verification code format');
   console.log('Public HTML verification code: '+token);
-  const html=await fetch(siteUrl,{signal: AbortSignal.timeout(30000)}).then(r=>r.text());
-  if (!html.includes(token)) { console.log('Awaiting site verification tag deployment'); process.exit(0); }
+  let deployed=false;
+  for (let i=0;i<18;i++) {
+    const html=await fetch(siteUrl,{signal: AbortSignal.timeout(10000)}).then(r=>r.text()).catch(()=> '');
+    if (html.includes(token)) { deployed=true; break; }
+    console.log('Waiting for production verification tag');
+    await new Promise(resolve=>setTimeout(resolve,10000));
+  }
+  if (!deployed) throw new Error('Production verification tag not found');
   if (!(await api('VerifySite',{siteUrl}))) throw new Error('Bing verification returned false');
 }
 site=await find();
