@@ -1,0 +1,1 @@
+{"framework":null,"buildCommand":"node docs/build.mjs","outputDirectory":"docs/dist","installCommand":"echo No dependencies required"}
