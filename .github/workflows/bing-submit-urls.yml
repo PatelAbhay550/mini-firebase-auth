@@ -1,0 +1,47 @@
+name: Bing automatic URL submission
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'lib-cli/**'
+      - 'vercel.json'
+      - 'scripts/bing-submit-urls.mjs'
+      - '.github/workflows/bing-submit-urls.yml'
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bing-production-url-submission
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .bing-url-submission-state.json
+          key: bing-submitted-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            bing-submitted-v1-
+      - name: Build expected production documentation
+        env:
+          DOCS_ORIGIN: https://mini-firebase-auth.vercel.app
+          VERCEL_ENV: production
+        run: node docs/build.mjs
+      - name: Submit new or changed URLs
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: node scripts/bing-submit-urls.mjs
+      - uses: actions/cache/save@v4
+        if: ${{ success() && hashFiles('.bing-url-submission-state.json') != '' }}
+        with:
+          path: .bing-url-submission-state.json
+          key: bing-submitted-v1-${{ github.run_id }}-${{ github.run_attempt }}
