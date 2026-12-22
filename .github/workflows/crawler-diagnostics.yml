@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/crawler-diagnostics.yml']
+    paths: ['.github/workflows/crawler-diagnostics.yml','scripts/crawler-diagnostics.mjs']
 permissions:
   contents: read
 jobs:

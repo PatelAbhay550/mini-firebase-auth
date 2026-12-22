@@ -23,6 +23,6 @@ for(const [label,agent] of [['Bingbot UA',bing],['Googlebot UA',google]]){
 const issues=await api('GetCrawlIssues');
 console.log('Bing crawl issues: '+JSON.stringify(Array.isArray(issues)?issues.filter(x=>x.Url?.startsWith(site)).map(x=>({url:x.Url,http:x.HttpCode,issues:x.Issues,inLinks:x.InLinks})):null));
 for(const url of [site,site+'docs/troubleshooting/',site+'playground/']){
- const info=await api('GetUrlInfo',{url:JSON.stringify(url)});
+ const info=await api('GetUrlInfo',{url}) ?? await api('GetUrlInfo',{url:JSON.stringify(url)});
  console.log('Bing URL info '+url+' '+JSON.stringify(info?{discovered:info.DiscoveryDate,crawled:info.LastCrawledDate,http:info.HttpStatus,isPage:info.IsPage,bytes:info.DocumentSize}:null));
 }
