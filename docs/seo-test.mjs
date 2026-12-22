@@ -21,6 +21,6 @@ for(const file of pages(root)){
  const json=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];assert.ok(json,file);JSON.parse(json);
  assert.ok(readFileSync(join(root,'sitemap.xml'),'utf8').includes(`<loc>${url}</loc>`),url);
 }
-assert.equal(titles.size,18);assert.equal(images.size,18);
+assert.equal(titles.size,19);assert.equal(images.size,19);
 build({VERCEL_ENV:'preview'});for(const file of pages(root))assert.ok(readFileSync(file,'utf8').includes('name="robots" content="noindex,follow"'),file);
-console.log('SEO checks passed: 18 unique titles/descriptions, canonical URLs, sitemap, social metadata, structured data and preview noindex.');
+console.log('SEO checks passed: 19 unique titles/descriptions, canonical URLs, sitemap, social metadata, structured data and preview noindex.');

@@ -14,6 +14,7 @@ def font(size, bold=False, mono=False):
 
 cards = {
  'home': ('Firebase authentication\nfor React & Next.js', 'Editable authentication components for your project.', 'init'),
+ 'playground': ('Authentication component\nplayground', 'Customise, preview and export Firebase Auth components.', 'add emailsignin'),
  'docs-getting-started': ('Get started with\nFirebase Authentication', 'Install and configure your first authentication components.', 'init'),
  'docs-next-app': ('Firebase Auth with\nNext.js App Router', 'Set up client authentication and server-side verification.', 'init --framework next-app'),
  'docs-next-pages': ('Firebase Auth with\nNext.js Pages Router', 'Add authentication to your Next.js Pages Router project.', 'init --framework next-pages'),

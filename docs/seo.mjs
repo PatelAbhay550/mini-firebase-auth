@@ -1,5 +1,6 @@
 // Page-specific search intent, not keyword stuffing. No search volume estimates.
 export const seo = {
+ '/playground/': ['Firebase Authentication Component Playground for React and Next.js','Preview and customise 11 Firebase authentication components. Choose React or Next.js, JavaScript or TypeScript, Tailwind or inline CSS, then copy and download the source.'],
  '/': ['Firebase Authentication Components for React & Next.js','Generate editable Firebase login, signup, Google sign-in, phone OTP and auth context components for React, Next.js and Vite with a lightweight npm CLI.'],
  '/docs/getting-started/': ['Firebase Authentication Setup for React and Next.js','Install Firebase Auth and generate email/password login, sign-up and authentication components using mini-firebase-auth. JavaScript and TypeScript setup guide.'],
  '/docs/next-app/': ['Next.js Firebase Authentication with App Router','Set up Firebase Authentication in Next.js App Router with TypeScript, email/password login components, client auth state and secure server-side verification guidance.'],
