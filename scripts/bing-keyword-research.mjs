@@ -10,6 +10,12 @@ const selected = process.env.BING_MARKET || 'us';
 const targets = selected === 'us-in' ? ['us','in'] : [selected];
 if (targets.some(c => !markets[c])) { console.error('Invalid market.'); process.exit(1); }
 const keywords = [
+  'firebase',
+  'firebase auth',
+  'firebase authentication',
+  'react firebase',
+  'nextjs firebase',
+  'react authentication',
   'firebase authentication react',
   'next js firebase authentication',
   'firebase auth nextjs app router',
