@@ -1,0 +1,34 @@
+name: Bing keyword research
+on:
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "Keyword market"
+        type: choice
+        required: true
+        default: us-in
+        options: [us-in, us, in, gb]
+permissions:
+  contents: read
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Retrieve Bing keyword statistics
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_MARKET: ${{ inputs.market }}
+        run: node scripts/bing-keyword-research.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bing-keywords
+          path: bing-keywords.csv
+          if-no-files-found: ignore
+          retention-days: 7
