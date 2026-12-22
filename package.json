@@ -1,36 +1,17 @@
 {
   "name": "mini-firebase-auth",
+  "version": "2.0.0",
   "type": "module",
-  "version": "1.0.9",
-  "description": "A simple CLI tool to quickly add Firebase Email Signup, Email Signin, Google Signin, FirebaseConfig, and env components (with Tailwind CSS) to your Next.js or React project.",
-  "main": "index.js",
-  "keywords": [
-    "firebase",
-    "auth",
-    "email signup",
-    "email login",
-    "google signin",
-    "firebase config",
-    "env"
-  ],
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "bin": {
-    "mini-firebase-auth": "index.js"
-  },
-  "author": "Abhay Patel <patelabhay550@gmail.com>",
-  "homepage": "https://github.com/PatelAbhay550/mini-firebase-auth#readme",
-  "bugs": {
-    "url": "https://github.com/PatelAbhay550/mini-firebase-auth/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/PatelAbhay550/mini-firebase-auth.git"
-  },
+  "description": "Generate editable Firebase authentication components for Next.js and React with an interactive CLI.",
+  "bin": { "mini-firebase-auth": "index.js" },
+  "files": ["index.js", "lib-cli", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["firebase", "authentication", "nextjs", "react", "vite", "tailwindcss", "typescript", "cli"],
+  "author": "Abhay Patel",
   "license": "MIT",
-  "packageManager": "pnpm@10.11.0",
-  "dependencies": {
-    "tiny-terminal-colors": "^1.0.1"
-  }
+  "repository": { "type": "git", "url": "git+https://github.com/PatelAbhay550/mini-firebase-auth.git" },
+  "homepage": "https://github.com/PatelAbhay550/mini-firebase-auth#readme",
+  "bugs": { "url": "https://github.com/PatelAbhay550/mini-firebase-auth/issues" },
+  "packageManager": "pnpm@10.11.0"
 }

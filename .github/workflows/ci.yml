@@ -1,0 +1,36 @@
+name: Test generator
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: npm pack --dry-run
+  generated-types:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        framework: [next-app, next-pages, vite]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Type-check generated templates
+        run: |
+          project=$(mktemp -d)
+          cd "$project"
+          npm init -y
+          npm install firebase@12 react@19 react-dom@19 next@15 vite@7 typescript@5 @types/react@19 @types/react-dom@19 @types/node@22
+          node "$GITHUB_WORKSPACE/index.js" init --yes --framework '${{ matrix.framework }}' --language ts --components all --style tailwind
+          printf '%s\n' '{"compilerOptions":{"strict":true,"noEmit":true,"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","skipLibCheck":true,"types":["node","vite/client"]},"include":["src","lib"]}' > tsconfig.json
+          npx tsc --noEmit
