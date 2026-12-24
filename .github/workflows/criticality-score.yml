@@ -1,0 +1,30 @@
+name: OpenSSF Criticality Score
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  criticality:
+    name: Calculate Criticality Score
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Install Criticality Score
+        run: go install github.com/ossf/criticality_score/v2/cmd/criticality_score@v2.0.4
+
+      - name: Calculate Score
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          "$(go env GOPATH)/bin/criticality_score" \
+            -depsdev-disable \
+            "https://github.com/${{ github.repository }}"
