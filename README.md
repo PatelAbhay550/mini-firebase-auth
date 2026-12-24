@@ -1,6 +1,8 @@
 # mini-firebase-auth
 
 [![npm](https://img.shields.io/npm/v/mini-firebase-auth)](https://www.npmjs.com/package/mini-firebase-auth) [![License](https://img.shields.io/npm/l/mini-firebase-auth)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/PatelAbhay550/mini-firebase-auth/badge?style=flat-square)](https://scorecard.dev/viewer/?uri=github.com/PatelAbhay550/mini-firebase-auth)
+
 
 Generate editable Firebase authentication components for your React or Next.js project. The CLI writes source files that you own, not a runtime wrapper around Firebase.
 
