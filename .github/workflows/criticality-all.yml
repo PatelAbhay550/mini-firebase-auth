@@ -1,0 +1,53 @@
+name: Rank public repositories by criticality
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/criticality-all.yml
+permissions:
+  contents: read
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go install github.com/ossf/criticality_score/v2/cmd/criticality_score@v2.0.4
+      - name: Calculate and rank
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate '/users/PatelAbhay550/repos?per_page=100&type=owner' --jq '.[] | select(.private == false) | .html_url' > repos.txt
+          python - <<'PY'
+          import subprocess, os, re, concurrent.futures
+          from pathlib import Path
+          repos = sorted(set(Path('repos.txt').read_text().splitlines()))
+          binary = subprocess.check_output(['go','env','GOPATH'],text=True).strip()+'/bin/criticality_score'
+          def score(url):
+              try:
+                  p = subprocess.run([binary,'-depsdev-disable',url],capture_output=True,text=True,timeout=180)
+                  m = re.search(r'default_score:\s*([0-9.]+)',p.stdout)
+                  return (float(m.group(1)),url,'') if p.returncode==0 and m else (None,url,(p.stderr or p.stdout)[-500:])
+              except Exception as e:
+                  return None,url,str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              results=list(pool.map(score,repos))
+          valid=sorted((r for r in results if r[0] is not None),reverse=True)
+          lines=['# Public repository criticality ranking',f'Scored {len(valid)} of {len(repos)} repositories. deps.dev disabled.','| Rank | Repository | Score |','|---:|---|---:|']
+          for i,(s,u,_) in enumerate(valid,1):
+              lines.append(f'| {i} | [{u.split("/")[-1]}]({u}) | {s:.5f} |')
+          lines += ['','## Failed or unavailable']
+          for s,u,e in results:
+              if s is None: lines.append(f'- {u}: {e.replace(chr(10)," ")}')
+          report='\n'.join(lines)
+          Path('ranking.md').write_text(report)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(report)
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: criticality-ranking
+          path: ranking.md
